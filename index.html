@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Italian Fast Food — By Irfan | Kot Ranjeet SKP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script src="js/tailwind-config.js"></script>
+</head>
+<body class="bg-b-50 text-b-900 antialiased overflow-x-hidden">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ████████ WELCOME SPLASH ████████ -->
+<div id="welcome" class="fixed inset-0 z-[9999] bg-b-900 flex items-center justify-center p-4">
+  <div class="welcome-overlay text-center">
+    <div class="brand-mark w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-2xl shadow-red-600/40">
+      <iconify-icon icon="lucide:pizza" width="48" class="text-white"></iconify-icon>
+    </div>
+    <h1 class="text-4xl md:text-5xl font-black text-white mb-2">Welcome to</h1>
+    <h2 class="text-5xl md:text-6xl font-black mb-2"><span class="text-white">Italian</span> <span class="bg-gradient-to-r from-red-500 to-orange-400 bg-clip-text text-transparent">Fast Food</span></h2>
+    <p class="text-b-400 text-lg mb-1">By <span class="text-white font-bold">Irfan Bhai</span></p>
+    <p class="text-b-500 text-sm mb-8">Kot Ranjeet, SKP — Open 2PM to 4AM</p>
+    <div class="flex justify-center gap-2 mb-8">
+      <span class="w-2 h-2 bg-red-500 rounded-full bp"></span>
+      <span class="w-2 h-2 bg-red-500 rounded-full bp" style="animation-delay:.3s"></span>
+      <span class="w-2 h-2 bg-red-500 rounded-full bp" style="animation-delay:.6s"></span>
+    </div>
+    <button onclick="closeWelcome()" class="bg-red-600 text-white font-bold px-10 py-4 rounded-2xl hover:bg-red-700 transition-colors shadow-lg shadow-red-600/30 text-lg">Enter Website →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-[800] bg-b-900 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+  <iconify-icon id="t-ic" icon="lucide:check-circle" width="22" class="text-green-400 shrink-0"></iconify-icon>
+  <span id="t-msg" class="text-sm font-medium"></span>
+</div>
+
+<!-- ████████ ORDER STATUS MODAL ████████ -->
+<div id="st-m" class="hidden fixed inset-0 z-[700] flex items-center justify-center bg-black/50 p-4">
+  <div style="animation:popIn .4s ease forwards" class="bg-white rounded-3xl w-full max-w-sm p-8 text-center shadow-2xl">
+    <div id="st-ic" class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5"></div>
+    <h3 id="st-t" class="text-xl font-black mb-2"></h3>
+    <p id="st-m2" class="text-sm text-b-500 mb-2"></p>
+    <div class="osb mb-4"><div id="st-fl" class="osf"></div></div>
+    <p id="st-s" class="text-xs text-b-400 mb-6"></p>
+    <button onclick="document.getElementById('st-m').classList.add('hidden')" class="w-full bg-b-900 text-white text-sm font-bold py-3 rounded-xl hover:bg-b-800">OK</button>
+  </div>
+</div>
+
+<!-- ████████ SIDE NAVIGATION ████████ -->
+<aside id="side-nav" class="fixed left-0 top-0 bottom-0 w-72 bg-b-900 z-[100] flex flex-col">
+  <div class="p-5 border-b border-white/10 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="brand-mark w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-red-600/30"><iconify-icon icon="lucide:pizza" width="24" class="text-white"></iconify-icon></div>
+      <div><div class="text-white font-black text-lg leading-tight">Italian</div><div class="text-red-400 font-black text-lg leading-tight">Fast Food</div><div class="text-[9px] text-b-500 uppercase tracking-[.2em]">By Irfan</div></div>
+    </div>
+    <button onclick="toggleSidebar()" class="p-2 rounded-xl hover:bg-white/10 transition-colors"><iconify-icon icon="lucide:panel-left-close" width="20" class="text-b-400"></iconify-icon></button>
+  </div>
+  <nav class="flex-1 py-4 space-y-1 px-3 overflow-y-auto">
+    <a href="#hero" onclick="closeSB()" class="flex items-center gap-3 px-3 py-3 rounded-xl text-b-400 hover:text-white hover:bg-white/5 transition-all group"><div class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-red-600/20"><iconify-icon icon="lucide:home" width="18"></iconify-icon></div><span class="text-sm font-medium">Home</span></a>
+    <a href="#menu" onclick="closeSB()" class="flex items-center gap-3 px-3 py-3 rounded-xl text-b-400 hover:text-white hover:bg-white/5 transition-all group"><div class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-red-600/20"><iconify-icon icon="lucide:utensils" width="18"></iconify-icon></div><span class="text-sm font-medium">Menu</span></a>
+    <a href="#deals" onclick="closeSB()" class="flex items-center gap-3 px-3 py-3 rounded-xl text-b-400 hover:text-white hover:bg-white/5 transition-all group"><div class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-red-600/20"><iconify-icon icon="lucide:percent" width="18"></iconify-icon></div><span class="text-sm font-medium">Deals</span></a>
+    <a href="#about" onclick="closeSB()" class="flex items-center gap-3 px-3 py-3 rounded-xl text-b-400 hover:text-white hover:bg-white/5 transition-all group"><div class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-red-600/20"><iconify-icon icon="lucide:heart" width="18"></iconify-icon></div><span class="text-sm font-medium">About</span></a>
+    <a href="#reviews" onclick="closeSB()" class="flex items-center gap-3 px-3 py-3 rounded-xl text-b-400 hover:text-white hover:bg-white/5 transition-all group"><div class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-red-600/20"><iconify-icon icon="lucide:star" width="18"></iconify-icon></div><span class="text-sm font-medium">Reviews</span></a>
+    <a href="#contact" onclick="closeSB()" class="flex items-center gap-3 px-3 py-3 rounded-xl text-b-400 hover:text-white hover:bg-white/5 transition-all group"><div class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-red-600/20"><iconify-icon icon="lucide:phone" width="18"></iconify-icon></div><span class="text-sm font-medium">Contact</span></a>
+    <a href="#faq" onclick="closeSB()" class="flex items-center gap-3 px-3 py-3 rounded-xl text-b-400 hover:text-white hover:bg-white/5 transition-all group"><div class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-red-600/20"><iconify-icon icon="lucide:help-circle" width="18"></iconify-icon></div><span class="text-sm font-medium">FAQ</span></a>
+    <div class="pt-4 mt-4 border-t border-white/10">
+      <button onclick="openAdminLogin()" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-b-500 hover:text-red-400 hover:bg-white/5 transition-all group"><div class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-red-600/20"><iconify-icon icon="lucide:shield" width="18"></iconify-icon></div><span class="text-sm font-medium">Admin Panel</span></button>
+    </div>
+  </nav>
+  <div class="p-4 border-t border-white/10">
+    <button onclick="openCart()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-red-600 text-white hover:bg-red-700 transition-colors relative">
+      <iconify-icon icon="lucide:shopping-bag" width="20"></iconify-icon><span class="text-sm font-bold">My Cart</span>
+      <span id="cc" class="bp ml-auto w-5 h-5 bg-white text-red-600 text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+    </button>
+  </div>
+</aside>
+
+<!-- SIDEBAR OPEN BUTTON (when closed) -->
+<button id="sb-open" onclick="toggleSidebar()" class="hidden fixed top-4 left-4 z-[90] w-12 h-12 bg-b-900 text-white rounded-2xl shadow-xl flex items-center justify-center hover:bg-b-800 transition-colors">
+  <iconify-icon icon="lucide:menu" width="22"></iconify-icon>
+</button>
+
+<!-- ████████ MAIN CONTENT ████████ -->
+<main id="main-content" class="ml-72 min-h-screen transition-all duration-300">
+
+  <!-- TOP BAR -->
+  <div class="sticky top-0 z-[80] glass border-b border-b-200/60 h-14 flex items-center justify-between px-6">
+    <div class="flex items-center gap-3">
+      <button onclick="toggleSidebar()" class="p-2 rounded-xl hover:bg-b-100 transition-colors"><iconify-icon icon="lucide:panel-left" width="18" class="text-b-500"></iconify-icon></button>
+      <span class="text-sm font-bold text-b-400">Italian Fast Food — By Irfan</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-xs text-b-400">🕐 2PM–4AM</span>
+      <button onclick="openCart()" class="relative p-2 rounded-xl hover:bg-b-100"><iconify-icon icon="lucide:shopping-bag" width="18"></iconify-icon><span id="cc2" class="bp absolute -top-1 -right-1 w-4 h-4 bg-red-600 text-white text-[8px] font-bold rounded-full flex items-center justify-center">0</span></button>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="bg-red-600 text-white overflow-hidden"><div class="anim-marquee flex whitespace-nowrap py-2"><span class="text-xs font-bold mx-10">Freshly prepared to order</span><span class="text-xs font-bold mx-10">Browse the menu for current prices</span><span class="text-xs font-bold mx-10">Orders via WhatsApp</span><span class="text-xs font-bold mx-10">Freshly prepared to order</span></div></div>
+
+  <!-- HERO -->
+  <section id="hero" class="py-16 lg:py-24"><div class="max-w-6xl mx-auto px-6"><div class="grid lg:grid-cols-2 gap-12 items-center"><div><div class="fade-up"><span class="inline-flex items-center gap-2 bg-red-600 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full mb-5"><iconify-icon icon="lucide:map-pin" width="12"></iconify-icon> Kot Ranjeet, SKP</span></div><h1 class="fade-up d1 text-5xl lg:text-7xl font-black leading-[1.05] tracking-tight mb-6">Italian Fast<br/>Food by<br/><span class="bg-gradient-to-r from-red-600 to-orange-500 bg-clip-text text-transparent">Irfan</span></h1><p class="fade-up d2 text-lg text-b-500 leading-relaxed max-w-lg mb-8">Every pizza you crave, the best shawarma in town. Open <strong class="text-b-900">2PM–4AM</strong>. Pay via JazzCash, EasyPaisa or COD.</p><div class="fade-up d3 flex flex-wrap gap-4"><a href="#menu" class="inline-flex items-center gap-2 bg-red-600 text-white text-sm font-bold px-8 py-4 rounded-2xl hover:bg-red-700 transition-colors shadow-lg shadow-red-600/25">Order Now <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon></a><a href="#deals" class="inline-flex items-center gap-2 bg-white border border-b-200 text-b-900 text-sm font-medium px-8 py-4 rounded-2xl hover:border-b-300"><iconify-icon icon="lucide:percent" width="16" class="text-red-600"></iconify-icon> Deals</a></div></div><div class="relative fade-up d2">  <div class="overflow-hidden rounded-3xl shadow-2xl aspect-square"><img src="images/pizza-woodfired-sahal-hameed-200kb.jpg" alt="Freshly baked pizza" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"/></div><div class="anim-float absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 border border-b-100"><div class="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center"><iconify-icon icon="lucide:truck" width="20" class="text-green-600"></iconify-icon></div><div><div class="text-sm font-bold">Free Delivery</div><div class="text-xs text-b-400">Rs.500+</div></div></div></div></div></div></section>
+
+  <!-- DEALS -->
+  <section id="deals" class="py-16 bg-gradient-to-br from-red-600 via-red-700 to-red-800 text-white"><div class="max-w-3xl mx-auto px-6 text-center"><span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-black uppercase tracking-wider"><iconify-icon icon="lucide:percent" width="16"></iconify-icon> 10% off</span><h2 class="mt-4 text-3xl font-black mb-2">A little something on us</h2><p class="text-red-100">Get 10% off your food subtotal on orders of Rs.1,000 or more. Discount is applied automatically at checkout.</p></div></section>
+
+  <section id="food-gallery" class="py-16"><div class="max-w-6xl mx-auto px-6"><div class="scroll-reveal text-center mb-10"><h2 class="text-3xl font-black mb-2">Fresh Food Gallery</h2><p class="text-sm text-b-500">A look at the pizzas, burgers, pasta and drinks we love.</p></div><div id="food-gallery-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div></div></section>
+
+  <!-- MENU -->
+  <section id="menu" class="py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="scroll-reveal mb-8 text-center">
+        <h2 class="mb-3 text-4xl font-black">Our Menu</h2>
+        <p class="text-b-500">Fresh by Irfan bhai — sample names and prices can be edited by admin!</p>
+      </div>
+      <div class="mb-5 grid gap-3 rounded-2xl border border-b-200/50 bg-white p-4 shadow-sm sm:grid-cols-[minmax(0,1fr)_auto]">
+        <label class="relative block min-w-0">
+          <span class="sr-only">Search dishes or ingredients</span>
+          <iconify-icon icon="lucide:search" width="18" class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-b-400"></iconify-icon>
+          <input id="menu-search" type="search" oninput="updateMenuControls()" class="w-full rounded-xl border border-b-200 bg-b-50 py-3 pl-11 pr-4 text-sm" placeholder="Search dishes or ingredients..." aria-controls="menu-grid"/>
+        </label>
+        <label class="block min-w-0">
+          <span class="sr-only">Sort menu</span>
+          <select id="menu-sort" onchange="updateMenuControls()" class="w-full rounded-xl border border-b-200 bg-b-50 px-4 py-3 text-sm sm:min-w-48">
+            <option value="default">Sort: recommended</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </label>
+      </div>
+  <div class="mb-6 flex flex-wrap justify-center gap-2"><button type="button" onclick="fM('all')" class="mt bg-b-900 text-white text-xs font-bold px-5 py-2.5 rounded-xl" data-c="all" aria-pressed="true">All</button><button type="button" onclick="fM('pizza')" class="mt bg-white border border-b-200 text-b-600 text-xs font-bold px-5 py-2.5 rounded-xl" data-c="pizza" aria-pressed="false">🍕 Pizza</button><button type="button" onclick="fM('shawarma')" class="mt bg-white border border-b-200 text-b-600 text-xs font-bold px-5 py-2.5 rounded-xl" data-c="shawarma" aria-pressed="false">🌯 Shawarma</button><button type="button" onclick="fM('burger')" class="mt bg-white border border-b-200 text-b-600 text-xs font-bold px-5 py-2.5 rounded-xl" data-c="burger" aria-pressed="false">🍔 Burgers</button><button type="button" onclick="fM('pasta')" class="mt bg-white border border-b-200 text-b-600 text-xs font-bold px-5 py-2.5 rounded-xl" data-c="pasta" aria-pressed="false">🍝 Pasta</button><button type="button" onclick="fM('sides')" class="mt bg-white border border-b-200 text-b-600 text-xs font-bold px-5 py-2.5 rounded-xl" data-c="sides" aria-pressed="false">🍟 Sides</button><button type="button" onclick="fM('drinks')" class="mt bg-white border border-b-200 text-b-600 text-xs font-bold px-5 py-2.5 rounded-xl" data-c="drinks" aria-pressed="false">🥤 Drinks</button></div>
+  <p id="menu-results" class="mb-4 text-sm text-b-500" aria-live="polite"></p>
+  <div id="menu-grid" class="grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div></div></section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-20 bg-white border-y border-b-200/50"><div class="max-w-6xl mx-auto px-6"><div class="scroll-reveal grid lg:grid-cols-2 gap-16 items-center"><div class="grid grid-cols-2 gap-3"><div class="space-y-3"><div class="rounded-2xl overflow-hidden aspect-[3/4]"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=533&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"/></div><div class="rounded-2xl overflow-hidden aspect-square"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=400&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"/></div></div><div class="space-y-3 pt-8"><div class="rounded-2xl overflow-hidden aspect-square"><img src="https://images.unsplash.com/photo-1561651188-d207bbec4ec3?w=400&h=400&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"/></div><div class="rounded-2xl overflow-hidden aspect-[3/4]"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=533&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"/></div></div></div><div><h2 class="text-4xl font-black mb-6">Made with love by<br/><span class="text-red-600">Irfan Bhai</span></h2><p class="text-b-500 leading-relaxed mb-6">Open 2PM to 4AM — because hunger doesn't follow a schedule!</p><div class="grid grid-cols-2 gap-4"><div class="flex items-center gap-3"><div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center"><iconify-icon icon="lucide:clock" width="18" class="text-red-600"></iconify-icon></div><div><div class="text-sm font-bold">2PM–4AM</div><div class="text-xs text-b-400">Daily</div></div></div><div class="flex items-center gap-3"><div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center"><iconify-icon icon="lucide:truck" width="18" class="text-red-600"></iconify-icon></div><div><div class="text-sm font-bold">Delivery</div><div class="text-xs text-b-400">32 Chonk</div></div></div><div class="flex items-center gap-3"><div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center"><iconify-icon icon="lucide:wallet" width="18" class="text-red-600"></iconify-icon></div><div><div class="text-sm font-bold">Easy Payment</div><div class="text-xs text-b-400">COD · JazzCash</div></div></div><div class="flex items-center gap-3"><div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center"><iconify-icon icon="lucide:shield-check" width="18" class="text-red-600"></iconify-icon></div><div><div class="text-sm font-bold">Confirm First</div><div class="text-xs text-b-400">Then Pay</div></div></div></div></div></div></div></section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="py-20"><div class="max-w-5xl mx-auto px-6"><div class="text-center mb-10"><h2 class="text-4xl font-black mb-3">Customer Feedback</h2><p class="text-b-500">Tell us about your experience. Your feedback helps us improve.</p></div><div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_1fr]"><form id="feedback-form" class="space-y-4 rounded-2xl border border-b-200/50 bg-white p-6" onsubmit="submitFeedback(event)"><label class="block text-xs font-bold text-b-600">Your name<input id="feedback-name" name="name" type="text" maxlength="80" required class="mt-1 w-full rounded-xl border border-b-200 bg-b-50 px-4 py-3 text-sm" placeholder="Full name"/></label><label class="block text-xs font-bold text-b-600">Rating<select id="feedback-rating" name="rating" required class="mt-1 w-full rounded-xl border border-b-200 bg-b-50 px-4 py-3 text-sm"><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Great</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Could be better</option><option value="1">★☆☆☆☆ — Not good</option></select></label><label class="block text-xs font-bold text-b-600">Your feedback<textarea id="feedback-message" name="message" rows="4" maxlength="600" required class="mt-1 w-full resize-y rounded-xl border border-b-200 bg-b-50 px-4 py-3 text-sm" placeholder="How was your food and delivery?"></textarea></label><button type="submit" class="w-full rounded-xl bg-red-600 py-3 text-sm font-bold text-white hover:bg-red-700">Send feedback</button></form><div><h3 class="mb-4 font-black">Recent feedback</h3><div id="feedback-list" class="space-y-3" aria-live="polite"></div></div></div></div></section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20 bg-white border-y border-b-200/50"><div class="max-w-3xl mx-auto px-6"><h2 class="text-4xl font-black text-center mb-10">FAQ</h2><div class="space-y-3"><div class="border border-b-200/50 rounded-2xl overflow-hidden"><button onclick="tFaq(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-b-50"><span class="text-sm font-bold">Payment kaise karni hai?</span><iconify-icon icon="lucide:chevron-down" width="18" class="text-b-400 fic transition-transform duration-200"></iconify-icon></button><div class="fans hidden px-5 pb-5"><p class="text-sm text-b-500">Pehle order → Irfan bhai confirm → Phir payment. COD, JazzCash, EasyPaisa!</p></div></div><div class="border border-b-200/50 rounded-2xl overflow-hidden"><button onclick="tFaq(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-b-50"><span class="text-sm font-bold">Kya pehle payment?</span><iconify-icon icon="lucide:chevron-down" width="18" class="text-b-400 fic transition-transform duration-200"></iconify-icon></button><div class="fans hidden px-5 pb-5"><p class="text-sm text-b-500">Nahi! Pehle confirm, phir payment.</p></div></div><div class="border border-b-200/50 rounded-2xl overflow-hidden"><button onclick="tFaq(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-b-50"><span class="text-sm font-bold">Delivery range?</span><iconify-icon icon="lucide:chevron-down" width="18" class="text-b-400 fic transition-transform duration-200"></iconify-icon></button><div class="fans hidden px-5 pb-5"><p class="text-sm text-b-500">32 Chonk area. Min Rs.300.</p></div></div></div></div></section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-20"><div class="max-w-6xl mx-auto px-6"><div class="grid lg:grid-cols-2 gap-16"><div><h2 class="text-4xl font-black mb-6">Contact Us</h2><div class="space-y-4"><div class="flex items-center gap-4"><div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center"><iconify-icon icon="lucide:map-pin" width="18" class="text-red-600"></iconify-icon></div><div><div class="text-sm font-bold">Kot Ranjeet, SKP</div><div class="text-xs text-b-400">32 Chonk</div></div></div><div class="flex items-center gap-4"><div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center"><iconify-icon icon="lucide:phone" width="18" class="text-red-600"></iconify-icon></div><div><div id="business-phone" class="text-sm font-bold">03344547679</div><div class="text-xs text-b-400">WhatsApp</div></div></div></div><a id="business-whatsapp" href="https://wa.me/923344547679" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center gap-3 bg-green-600 text-white font-bold px-8 py-4 rounded-2xl hover:bg-green-700 shadow-lg"><iconify-icon icon="lucide:message-circle" width="22"></iconify-icon> WhatsApp</a></div><div class="bg-white p-8 rounded-2xl border border-b-200/50"><h3 class="font-bold mb-6">Message</h3><form id="contact-form" onsubmit="sendContact(event)" class="space-y-4"><div class="grid sm:grid-cols-2 gap-4"><input id="contact-name" type="text" maxlength="80" autocomplete="name" required class="px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Name"/><input id="contact-phone" type="tel" minlength="10" maxlength="16" pattern="[+0-9() -]{10,16}" autocomplete="tel" required class="px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Phone"/></div><textarea id="contact-message" rows="3" maxlength="500" required class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm resize-none" placeholder="Your message"></textarea><button type="submit" class="w-full bg-red-600 text-white text-sm font-bold py-3 rounded-xl hover:bg-red-700">Continue in WhatsApp</button><p class="text-xs text-b-400">Your message will open in WhatsApp; it is not sent from this website.</p></form></div></div></div></section>
+
+  <footer class="bg-b-900 text-white py-8"><div class="max-w-6xl mx-auto px-6 text-center"><p class="text-b-500 text-xs">© 2025 Italian Fast Food by Irfan. Kot Ranjeet, SKP.</p></div></footer>
+</main>
+
+<!-- ████████ ADMIN LOGIN ████████ -->
+<div id="adm-l" class="hidden fixed inset-0 z-[600] flex items-center justify-center bg-black/60 p-4">
+  <div class="bg-white rounded-3xl w-full max-w-sm p-8 shadow-2xl">
+    <div class="flex items-center justify-between mb-6"><h3 class="text-lg font-black">🔐 Admin Login</h3><button onclick="document.getElementById('adm-l').classList.add('hidden')" class="p-1 hover:bg-b-100 rounded-lg"><iconify-icon icon="lucide:x" width="20" class="text-b-400"></iconify-icon></button></div>
+    <div id="l-err" class="hidden mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-600 font-bold"></div>
+    <div class="space-y-4">
+      <div><label class="block text-xs font-bold text-b-600 mb-1.5">Email</label><input id="l-e" type="email" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="admin@email.com"/></div>
+      <div><label class="block text-xs font-bold text-b-600 mb-1.5">Password</label><input id="l-p" type="password" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="••••••"/></div>
+      <button onclick="doLogin()" class="w-full bg-red-600 text-white text-sm font-bold py-3.5 rounded-xl hover:bg-red-700"><iconify-icon icon="lucide:lock" width="16" class="mr-1"></iconify-icon> Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ CART ████████ -->
+<div id="c-ov" class="hidden fixed inset-0 bg-black/40 z-[200]" onclick="closeCart()"></div>
+<div id="c-sb" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-[210] shadow-2xl transform translate-x-full transition-transform duration-300">
+  <div class="flex flex-col h-full">
+    <div class="flex items-center justify-between p-6 border-b border-b-200"><h3 class="text-lg font-black">🛒 Cart</h3><button onclick="closeCart()" class="p-2 rounded-xl hover:bg-b-100"><iconify-icon icon="lucide:x" width="20"></iconify-icon></button></div>
+    <div class="flex-1 overflow-y-auto p-6"><div id="c-em" class="text-center py-16"><iconify-icon icon="lucide:shopping-bag" width="48" class="text-b-300 mb-3"></iconify-icon><p class="text-b-400 text-sm">Empty!</p></div><div id="c-ls" class="space-y-3"></div></div>
+    <div id="c-ft" class="hidden border-t border-b-200 p-6">
+      <div class="flex justify-between mb-2"><span class="text-sm text-b-500">Subtotal</span><span id="c-s" class="text-sm font-bold">Rs.0</span></div>
+      <div class="flex justify-between mb-2"><span class="text-sm text-b-500">Discount</span><span id="c-d" class="text-sm font-bold text-green-600">Rs.0</span></div>
+        <div class="flex justify-between mb-4"><span class="text-sm text-b-500">Delivery</span><span id="c-dl" class="text-sm font-bold">Rs.50</span></div>
+        <div class="flex justify-between mb-6 pt-3 border-t border-b-200"><span class="font-black">Total</span><span id="c-t" class="font-black text-red-600">Rs.0</span></div>
+        <p id="checkout-notice" class="hidden text-xs text-b-500 mb-3">Your request opens in WhatsApp. The restaurant must reply to confirm your order.</p>
+        <button id="checkout-start" type="button" onclick="showCheckout()" class="w-full bg-red-600 text-white text-sm font-bold py-3.5 rounded-xl hover:bg-red-700">Continue to checkout</button>
+        <form id="checkout-form" class="hidden mt-4 space-y-3" onsubmit="doCO(event)">
+          <label class="block text-xs font-bold text-b-600">Your name
+            <input id="checkout-name" name="name" type="text" autocomplete="name" maxlength="80" required class="mt-1 w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Full name"/>
+          </label>
+          <label class="block text-xs font-bold text-b-600">Phone number
+            <input id="checkout-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="10" maxlength="16" pattern="[+0-9() -]{10,16}" required class="mt-1 w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="03XX-XXXXXXX"/>
+          </label>
+          <label class="block text-xs font-bold text-b-600">Delivery address
+            <textarea id="checkout-address" name="address" autocomplete="street-address" maxlength="240" required rows="2" class="mt-1 w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm resize-y" placeholder="Area, street and house number"></textarea>
+          </label>
+          <label class="block text-xs font-bold text-b-600">Payment method
+            <select id="checkout-payment" name="payment" required class="mt-1 w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm">
+              <option value="Cash on delivery">Cash on delivery</option>
+              <option value="JazzCash (confirm with restaurant)">JazzCash (confirm with restaurant)</option>
+              <option value="EasyPaisa (confirm with restaurant)">EasyPaisa (confirm with restaurant)</option>
+            </select>
+          </label>
+          <p id="checkout-payment-help" class="text-xs leading-relaxed text-b-500" aria-live="polite"></p>
+          <button type="submit" class="w-full bg-red-600 text-white text-sm font-bold py-3.5 rounded-xl hover:bg-red-700">Continue in WhatsApp</button>
+          <button type="button" onclick="hideCheckout()" class="w-full bg-b-100 text-b-700 text-sm font-bold py-3 rounded-xl">Back to cart</button>
+        </form>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ ADMIN PANEL ████████ -->
+<div id="adm-p" class="hidden min-h-screen bg-b-50">
+  <div class="flex">
+    <button id="admin-sidebar-overlay" type="button" onclick="adminToggleSidebar(false)" aria-label="Close admin menu" class="hidden fixed inset-0 z-[299] bg-black/50"></button>
+    <aside id="admin-sidebar" class="admin-sidebar fixed left-0 top-0 bottom-0 w-64 bg-white border-r border-b-200 overflow-y-auto z-[300]" aria-label="Admin navigation">
+      <div class="p-5 border-b border-b-100 flex items-center gap-2"><div class="brand-mark w-9 h-9 rounded-xl flex items-center justify-center"><iconify-icon icon="lucide:pizza" width="18" class="text-white"></iconify-icon></div><div class="min-w-0 flex-1"><div class="text-sm font-black">Italian Fast Food</div><div class="text-[10px] text-b-400">Admin panel</div></div><button type="button" onclick="adminToggleSidebar(false)" class="rounded-lg p-2 hover:bg-b-100 lg:hidden" aria-label="Close admin menu"><iconify-icon icon="lucide:x" width="18"></iconify-icon></button></div>
+      <nav class="p-3 space-y-1">
+        <button onclick="sAS('dash')" class="sidebar-link act w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-b-600" data-s="dash"><iconify-icon icon="lucide:layout-dashboard" width="18"></iconify-icon> Dashboard</button>
+        <button onclick="sAS('prod')" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-b-600" data-s="prod"><iconify-icon icon="lucide:package-plus" width="18"></iconify-icon> Products <span class="ml-auto bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">NEW</span></button>
+        <button onclick="sAS('orders')" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-b-600" data-s="orders"><iconify-icon icon="lucide:shopping-bag" width="18"></iconify-icon> Orders <span id="pb" class="ml-auto bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">0</span></button>
+        <button onclick="sAS('customers')" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-b-600" data-s="customers"><iconify-icon icon="lucide:user-round" width="18"></iconify-icon> Customers <span id="customer-count" class="ml-auto rounded-full bg-b-100 px-2 py-0.5 text-[10px] font-bold text-b-600">0</span></button>
+        <button onclick="sAS('sales')" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-b-600" data-s="sales"><iconify-icon icon="lucide:trending-up" width="18"></iconify-icon> Sales</button>
+        <button onclick="sAS('feedback')" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-b-600" data-s="feedback"><iconify-icon icon="lucide:message-square" width="18"></iconify-icon> Feedback <span id="fb-count" class="ml-auto rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white">0</span></button>
+        <button onclick="sAS('inv')" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-b-600" data-s="inv"><iconify-icon icon="lucide:warehouse" width="18"></iconify-icon> Inventory</button>
+        <button onclick="sAS('wk')" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-b-600" data-s="wk"><iconify-icon icon="lucide:users" width="18"></iconify-icon> Workers</button>
+        <button onclick="sAS('dl')" class="sidebar-link w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-b-600" data-s="dl"><iconify-icon icon="lucide:truck" width="18"></iconify-icon> Delivery</button>
+        <div class="pt-4 mt-4 border-t border-b-100 space-y-1">
+          <button onclick="bTS()" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-b-600 hover:bg-b-50"><iconify-icon icon="lucide:arrow-left" width="18"></iconify-icon> Back</button>
+          <button onclick="dLO()" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50"><iconify-icon icon="lucide:log-out" width="18"></iconify-icon> Logout</button>
+        </div>
+      </nav>
+    </aside>
+    <main class="ml-64 flex-1 min-h-screen">
+      <header class="sticky top-0 z-[290] glass border-b border-b-200 px-6 py-4 flex items-center justify-between"><button id="admin-menu-toggle" type="button" onclick="adminToggleSidebar()" aria-label="Open admin menu" aria-expanded="false"><iconify-icon icon="lucide:menu" width="20"></iconify-icon></button><h1 id="ap-t" class="font-black">Dashboard</h1><span class="hidden text-sm font-bold sm:inline">Irfan (Admin)</span></header>
+      <div class="p-6">
+        <!-- DASH -->
+        <section id="as-dash" class="asec">
+          <div class="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
+            <div class="stat-card rounded-2xl border border-b-200/50 bg-white p-5"><div class="mb-2 text-xs font-bold uppercase text-b-400">Pending orders</div><div id="sp" class="text-3xl font-black">0</div></div>
+            <div class="stat-card rounded-2xl border border-b-200/50 bg-white p-5"><div class="mb-2 text-xs font-bold uppercase text-b-400">Approved</div><div id="sa" class="text-3xl font-black text-green-600">0</div></div>
+            <div class="stat-card rounded-2xl border border-b-200/50 bg-white p-5"><div class="mb-2 text-xs font-bold uppercase text-b-400">Delivered sales</div><div id="ss" class="text-3xl font-black text-red-600">Rs.0</div></div>
+            <div class="stat-card rounded-2xl border border-b-200/50 bg-white p-5"><div class="mb-2 text-xs font-bold uppercase text-b-400">Products</div><div id="spr" class="text-3xl font-black text-orange-600">0</div></div>
+            <div class="stat-card rounded-2xl border border-b-200/50 bg-white p-5"><div class="mb-2 text-xs font-bold uppercase text-b-400">Customers today</div><div id="sc" class="text-3xl font-black text-blue-600">0</div><div class="mt-1 text-[10px] text-b-400">Order requests today</div></div>
+            <div class="stat-card rounded-2xl border border-b-200/50 bg-white p-5"><div class="mb-2 text-xs font-bold uppercase text-b-400">Low stock items</div><div id="low-stock-count" class="text-3xl font-black text-amber-600">0</div><div class="mt-1 text-[10px] text-b-400">10 units or fewer</div></div>
+          </div>
+          <div class="grid gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
+            <div class="min-w-0 rounded-2xl border border-b-200/50 bg-white p-5">
+              <h3 class="font-black">Sales &amp; estimated profit — last 7 days</h3>
+              <p class="mb-5 mt-1 text-xs text-b-400">Delivered orders only. Profit excludes delivery and overhead; * means some orders lack product cost. Add costs under Products for estimates.</p>
+              <div class="overflow-x-auto"><div id="dashboard-sales-chart" class="grid min-w-[520px] grid-cols-7 gap-2" role="img" aria-label="Daily sales and estimated profit for the last seven days"></div></div>
+              <div class="mt-4 flex flex-wrap gap-4 text-xs text-b-500"><span><span class="mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-red-500"></span>Sales</span><span><span class="mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-green-500"></span>Estimated profit</span></div>
+            </div>
+            <div class="rounded-2xl border border-b-200/50 bg-white p-5">
+              <h3 class="font-black">Low stock</h3>
+              <p class="mb-4 mt-1 text-xs text-b-400">Inventory items at 10 units or fewer.</p>
+              <div id="low-stock-list" class="space-y-3"></div>
+            </div>
+          </div>
+        </section>
+        <!-- PRODUCTS (NEW!) -->
+        <section id="as-prod" class="asec hidden">
+          <div class="flex items-center justify-between mb-6"><h3 class="font-black">📦 Product Management</h3><button onclick="document.getElementById('ap-m').classList.remove('hidden')" class="bg-red-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl hover:bg-red-700 flex items-center gap-1"><iconify-icon icon="lucide:plus" width="16"></iconify-icon> Add Product</button></div>
+          <p class="text-sm text-b-400 mb-6">Add products with image, price, sale & offer — they auto-appear on website menu page!</p>
+          <div id="prod-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          <div class="mt-10"><h3 class="mb-2 font-black">Available food photos</h3><p class="mb-4 text-sm text-b-400">Choose a local photo when adding a menu product. Update menu prices and offers to match your shop.</p><div id="product-image-library" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div></div>
+        </section>
+        <!-- ORDERS -->
+        <section id="as-orders" class="asec hidden"><div class="flex flex-wrap gap-2 mb-6"><button onclick="fO('all')" class="ob bg-b-900 text-white text-xs font-bold px-4 py-2 rounded-xl" data-f="all">All</button><button onclick="fO('pending')" class="ob bg-white border border-b-200 text-b-600 text-xs font-bold px-4 py-2 rounded-xl" data-f="pending">⏳</button><button onclick="fO('approved')" class="ob bg-white border border-b-200 text-b-600 text-xs font-bold px-4 py-2 rounded-xl" data-f="approved">✅</button><button onclick="fO('delivered')" class="ob bg-white border border-b-200 text-b-600 text-xs font-bold px-4 py-2 rounded-xl" data-f="delivered">📦</button><button onclick="fO('rejected')" class="ob bg-white border border-b-200 text-b-600 text-xs font-bold px-4 py-2 rounded-xl" data-f="rejected">❌</button></div><div id="ol" class="space-y-4"></div></section>
+        <section id="as-customers" class="asec hidden">
+          <div class="mb-6"><h3 class="font-black">Customers</h3><p class="mt-1 text-sm text-b-400">Customer details are taken from checkout order requests and grouped by phone number.</p></div>
+          <div id="admin-customer-list" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+        <!-- SALES -->
+        <section id="as-sales" class="asec hidden"><div class="grid gap-4 sm:grid-cols-3 mb-8"><div class="bg-white rounded-2xl p-5 border border-b-200/50"><div class="text-xs font-bold text-b-400 uppercase">Delivered sales</div><div id="st1" class="text-2xl font-black text-red-600 mt-1">Rs.0</div></div><div class="bg-white rounded-2xl p-5 border border-b-200/50"><div class="text-xs font-bold text-b-400 uppercase">Delivered orders</div><div id="st2" class="text-2xl font-black text-orange-600 mt-1">0</div></div><div class="bg-white rounded-2xl p-5 border border-b-200/50"><div class="text-xs font-bold text-b-400 uppercase">Customers today</div><div id="st3" class="text-2xl font-black text-green-600 mt-1">0</div></div></div><div class="rounded-2xl border border-b-200/50 bg-white p-5"><h3 class="font-black">Delivered sales — last 7 days</h3><p class="mb-5 mt-1 text-xs text-b-400">Only orders marked delivered are included.</p><div id="sales-chart" class="grid grid-cols-7 gap-2" role="img" aria-label="Delivered sales for the last seven days"></div></div></section>
+        <section id="as-feedback" class="asec hidden"><div class="mb-6"><h3 class="font-black">Customer feedback</h3><p class="mt-1 text-sm text-b-400">Feedback submitted through the website.</p></div><div id="admin-feedback-list" class="space-y-3"></div></section>
+        <!-- INV -->
+        <section id="as-inv" class="asec hidden"><div class="flex items-center justify-between mb-6"><h3 class="font-black">📦 Inventory</h3><button onclick="document.getElementById('im').classList.remove('hidden')" class="bg-red-600 text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-red-700"><iconify-icon icon="lucide:plus" width="14"></iconify-icon> Add</button></div><div id="il" class="space-y-3"></div></section>
+        <!-- WK -->
+        <section id="as-wk" class="asec hidden"><div class="flex items-center justify-between mb-6"><h3 class="font-black">👷 Workers</h3><button onclick="document.getElementById('wm').classList.remove('hidden')" class="bg-red-600 text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-red-700"><iconify-icon icon="lucide:plus" width="14"></iconify-icon> Add</button></div><div id="wl" class="grid md:grid-cols-2 gap-4"></div></section>
+        <!-- DL -->
+        <section id="as-dl" class="asec hidden"><div class="flex items-center justify-between mb-6"><h3 class="font-black">🚚 Delivery</h3><button onclick="document.getElementById('dm').classList.remove('hidden')" class="bg-red-600 text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-red-700"><iconify-icon icon="lucide:plus" width="14"></iconify-icon> Area</button></div><div class="bg-white rounded-2xl border border-b-200/50 overflow-hidden mb-6"><div class="p-5 border-b border-b-100 font-bold">Active</div><div id="adl" class="divide-y divide-b-100"><div class="p-5 text-center text-sm text-b-400">None</div></div></div><div class="bg-white rounded-2xl border border-b-200/50 overflow-hidden"><div class="p-5 border-b border-b-100 font-bold">Areas</div><div id="dla" class="divide-y divide-b-100"></div></div></section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ████████ ADMIN MODALS ████████ -->
+<!-- ADD PRODUCT MODAL -->
+<div id="ap-m" class="hidden fixed inset-0 z-[700] flex items-center justify-center bg-black/50 p-4">
+  <div class="bg-white rounded-3xl w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-6"><h3 class="font-black text-lg">➕ Add New Product</h3><button onclick="document.getElementById('ap-m').classList.add('hidden')" class="p-1 hover:bg-b-100 rounded-lg"><iconify-icon icon="lucide:x" width="20"></iconify-icon></button></div>
+    <div class="space-y-4">
+      <div><label class="block text-xs font-bold text-b-600 mb-1.5">Product Name *</label><input id="ap-n" type="text" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="e.g. Chicken Tikka Pizza"/></div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="block text-xs font-bold text-b-600 mb-1.5">Category *</label><select id="ap-cat" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm"><option value="pizza">🍕 Pizza</option><option value="shawarma">🌯 Shawarma</option><option value="burger">🍔 Burger</option><option value="pasta">🍝 Pasta</option><option value="sides">🍟 Sides</option><option value="drinks">🥤 Drinks</option></select></div>
+        <div><label class="block text-xs font-bold text-b-600 mb-1.5">Original Price (Rs.) *</label><input id="ap-pr" type="number" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="999"/></div>
+        <div><label class="block text-xs font-bold text-b-600 mb-1.5">Cost per item (Rs.)</label><input id="ap-cost" type="number" min="0" step="1" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Optional — for profit estimate"/></div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="block text-xs font-bold text-b-600 mb-1.5">Sale Price (Rs.)</label><input id="ap-sp" type="number" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="799 (leave empty if no sale)"/></div>
+        <div><label class="block text-xs font-bold text-b-600 mb-1.5">Discount %</label><input id="ap-dp" type="number" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="20 (auto-calculated)"/></div>
+      </div>
+      <div><label class="block text-xs font-bold text-b-600 mb-1.5">Offer / Badge Text</label><input id="ap-of" type="text" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="e.g. 🔥 Hot Deal / 🌶️ Spicy / Best Seller"/></div>
+      <div><label class="block text-xs font-bold text-b-600 mb-1.5">Product image *</label><div class="flex gap-2"><input id="ap-img" type="text" class="min-w-0 flex-1 rounded-xl border border-b-200 bg-b-50 px-4 py-3 text-sm" placeholder="Choose a local food photo or paste an image URL"/><button type="button" onclick="toggleImagePicker('ap-image-picker','ap-img')" class="shrink-0 rounded-xl border border-b-200 bg-white px-3 text-xs font-bold">Choose photo</button></div><div id="ap-image-picker" class="mt-3 hidden grid max-h-64 grid-cols-3 gap-2 overflow-y-auto rounded-xl border border-b-200 p-2"></div></div>
+      <div class="bg-b-50 rounded-xl p-4"><p class="text-xs text-b-400"><strong>💡 Tip:</strong> Go to <a href="https://unsplash.com" target="_blank" class="text-red-600 underline">unsplash.com</a>, search food image, right-click → Copy Image Address → paste above</p></div>
+      <div><label class="block text-xs font-bold text-b-600 mb-1.5">Description</label><textarea id="ap-desc" rows="2" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm resize-none" placeholder="Short description of the product"></textarea></div>
+      <button onclick="addProd()" class="w-full bg-red-600 text-white text-sm font-bold py-3.5 rounded-xl hover:bg-red-700 transition-colors">🚀 Add Product (Auto-publish to Menu)</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT PRODUCT MODAL -->
+<div id="ep-m" class="hidden fixed inset-0 z-[700] flex items-center justify-center bg-black/50 p-4">
+  <div class="bg-white rounded-3xl w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-6"><h3 class="font-black text-lg">✏️ Edit Product</h3><button onclick="document.getElementById('ep-m').classList.add('hidden')" class="p-1 hover:bg-b-100 rounded-lg"><iconify-icon icon="lucide:x" width="20"></iconify-icon></button></div>
+    <input type="hidden" id="ep-id"/>
+    <div class="space-y-4">
+      <div><label class="block text-xs font-bold text-b-600 mb-1.5">Name</label><input id="ep-n" type="text" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm"/></div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="block text-xs font-bold text-b-600 mb-1.5">Original Price</label><input id="ep-pr" type="number" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm"/></div>
+        <div><label class="block text-xs font-bold text-b-600 mb-1.5">Sale Price</label><input id="ep-sp" type="number" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm"/></div>
+      </div>
+      <div><label class="block text-xs font-bold text-b-600 mb-1.5">Cost per item (Rs.) — for estimated profit</label><input id="ep-cost" type="number" min="0" step="1" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Leave empty if unknown"/></div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="block text-xs font-bold text-b-600 mb-1.5">Discount %</label><input id="ep-dp" type="number" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm"/></div>
+        <div><label class="block text-xs font-bold text-b-600 mb-1.5">Offer Badge</label><input id="ep-of" type="text" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm"/></div>
+      </div>
+      <div><label class="block text-xs font-bold text-b-600 mb-1.5">Product image</label><div class="flex gap-2"><input id="ep-img" type="text" class="min-w-0 flex-1 rounded-xl border border-b-200 bg-b-50 px-4 py-3 text-sm"/><button type="button" onclick="toggleImagePicker('ep-image-picker','ep-img')" class="shrink-0 rounded-xl border border-b-200 bg-white px-3 text-xs font-bold">Choose photo</button></div><div id="ep-image-picker" class="mt-3 hidden grid max-h-64 grid-cols-3 gap-2 overflow-y-auto rounded-xl border border-b-200 p-2"></div></div>
+      <div><label class="block text-xs font-bold text-b-600 mb-1.5">Description</label><textarea id="ep-desc" rows="2" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm resize-none"></textarea></div>
+      <button onclick="saveProd()" class="w-full bg-red-600 text-white text-sm font-bold py-3.5 rounded-xl hover:bg-red-700">💾 Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<div id="im" class="hidden fixed inset-0 z-[700] flex items-center justify-center bg-black/50 p-4"><div class="bg-white rounded-3xl w-full max-w-md p-6"><div class="flex items-center justify-between mb-6"><h3 class="font-black">Add Inventory</h3><button onclick="this.closest('#im').classList.add('hidden')" class="p-1 hover:bg-b-100 rounded-lg"><iconify-icon icon="lucide:x" width="20"></iconify-icon></button></div><div class="space-y-3"><input id="i-n" type="text" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Item"/><div class="grid grid-cols-3 gap-3"><input id="i-q" type="number" class="px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Qty"/><select id="i-u" class="px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm"><option>kg</option><option>pcs</option><option>litre</option></select><input id="i-c" type="number" class="px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Cost"/></div><button onclick="aInv()" class="w-full bg-red-600 text-white text-sm font-bold py-3 rounded-xl">Add</button></div></div></div>
+<div id="wm" class="hidden fixed inset-0 z-[700] flex items-center justify-center bg-black/50 p-4"><div class="bg-white rounded-3xl w-full max-w-md p-6"><div class="flex items-center justify-between mb-6"><h3 class="font-black">Add Worker</h3><button onclick="this.closest('#wm').classList.add('hidden')" class="p-1 hover:bg-b-100 rounded-lg"><iconify-icon icon="lucide:x" width="20"></iconify-icon></button></div><div class="space-y-3"><input id="w-n" type="text" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Name"/><input id="w-p" type="tel" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Phone"/><select id="w-r" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm"><option>Chef</option><option>Delivery</option><option>Cashier</option><option>Helper</option></select><input id="w-s" type="number" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Salary"/><button onclick="aWk()" class="w-full bg-red-600 text-white text-sm font-bold py-3 rounded-xl">Add</button></div></div></div>
+<div id="dm" class="hidden fixed inset-0 z-[700] flex items-center justify-center bg-black/50 p-4"><div class="bg-white rounded-3xl w-full max-w-md p-6"><div class="flex items-center justify-between mb-6"><h3 class="font-black">Add Area</h3><button onclick="this.closest('#dm').classList.add('hidden')" class="p-1 hover:bg-b-100 rounded-lg"><iconify-icon icon="lucide:x" width="20"></iconify-icon></button></div><div class="space-y-3"><input id="d-n" type="text" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Area"/><div class="grid grid-cols-3 gap-3"><input id="d-f" type="number" class="px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Fee"/><input id="d-t" type="text" class="px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Time"/><input id="d-r" type="number" class="px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="km"/></div><button onclick="aDl()" class="w-full bg-red-600 text-white text-sm font-bold py-3 rounded-xl">Add</button></div></div></div>
+<div id="am" class="hidden fixed inset-0 z-[700] flex items-center justify-center bg-black/50 p-4"><div class="bg-white rounded-3xl w-full max-w-md p-6"><div class="flex items-center justify-between mb-6"><h3 class="font-black">Pay/Advance</h3><button onclick="this.closest('#am').classList.add('hidden')" class="p-1 hover:bg-b-100 rounded-lg"><iconify-icon icon="lucide:x" width="20"></iconify-icon></button></div><div class="space-y-3"><div class="bg-b-50 rounded-xl p-3"><span id="awi" class="text-sm font-bold"></span></div><div class="flex gap-3"><label class="flex-1 flex items-center gap-2 p-3 border border-b-200 rounded-xl cursor-pointer"><input type="radio" name="at" value="salary" checked class="accent-red-600"/><span class="text-sm font-bold">Salary</span></label><label class="flex-1 flex items-center gap-2 p-3 border border-b-200 rounded-xl cursor-pointer"><input type="radio" name="at" value="advance" class="accent-red-600"/><span class="text-sm font-bold">Advance</span></label></div><input id="a-a" type="number" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Amount"/><input id="a-n" type="text" class="w-full px-4 py-3 rounded-xl border border-b-200 bg-b-50 text-sm" placeholder="Note"/><button onclick="gAdv()" class="w-full bg-red-600 text-white text-sm font-bold py-3 rounded-xl">Confirm</button></div></div></div>
+
+
+
+<script defer src="js/business-config.js"></script>
+<script defer src="js/app.js"></script>
+<script defer src="js/menu.js"></script>
+<script defer src="js/image-library.js"></script>
+<script defer src="payment/payment-methods.js"></script>
+<script defer src="js/checkout.js"></script>
+<script defer src="js/feedback.js"></script>
+<script defer src="admin/auth.js"></script>
+<script defer src="admin/data.js"></script>
+<script defer src="admin/dashboard.js"></script>
+<script defer src="admin/products.js"></script>
+<script defer src="admin/orders.js"></script>
+<script defer src="admin/sales.js"></script>
+<script defer src="admin/inventory.js"></script>
+<script defer src="admin/workers.js"></script>
+<script defer src="admin/delivery.js"></script>
+</body>
+</html>
